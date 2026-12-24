@@ -19,6 +19,8 @@ h1{font-size:26px;line-height:1.1;margin:0;font-weight:800}
 header p{margin:4px 0 0;color:#bdbdbd;font-size:15px}
 .btn{display:block;width:100%;text-align:left;border:0;border-radius:18px;padding:24px 22px;margin-bottom:16px;cursor:pointer;font:inherit;color:#111;background:#f5c518;transition:transform .12s ease,box-shadow .2s ease,filter .2s ease;animation:sube .5s ease both}
 .btn:nth-of-type(2){background:#fff;animation-delay:.1s}
+.btn:nth-of-type(3){background:#2b2b2b;color:#fff;animation-delay:.2s}
+.btn:nth-of-type(3) span{color:#cfcfcf}
 .btn:hover{filter:brightness(1.05)}
 .btn:active{transform:scale(.97)}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -42,12 +44,14 @@ iframe{border:0;flex:1;width:100%;background:#fff}
   <header><img src="../apple-touch-icon.png" alt="Escudo de Coquimbo Unido"><div><h1>Panel PF Formativo</h1><p>Coquimbo Unido · Área Física</p></div></header>
   <button class="btn" data-n="w"><i>›</i><b>Wellness</b><span>Panel en vivo, reportes y plantel. Pide tu clave.</span></button>
   <button class="btn" data-n="d"><i>›</i><b>Registro de sesión diario</b><span>Mi día 2027. Pide tu clave.</span></button>
-  <footer>Cada acceso te pide tu clave personal.</footer>
+  <button class="btn" data-n="g"><i>›</i><b>Gimnasio</b><span>Recepción y entrega. Abre directo, sin clave.</span></button>
+  <footer>Wellness y Registro de sesión piden tu clave personal.</footer>
 </main>
 <section id="app" aria-live="polite"><div id="bar"><button id="atras" type="button">‹ Inicio</button><span id="tit"></span></div><iframe id="fr" title="Aplicación"></iframe></section>
 <script>
 var U={w:["https://script.google.com/macros/s/AKfycbwC2iW734QHc67K7EkJQeVkpjgs-G8R7Dul02tzOWACSMqF6xSUxVJSrtzuF58QFwND/exec?panel=1","Wellness"],
-d:["https://script.google.com/macros/s/AKfycbzsll0hke4Qxr7towXdcz9oaoLPGWzYP79JM2e0PovDkfBc6MFk7jqPJqagEIEXiR1TGw/exec","Registro de sesión diario"]};
+d:["https://script.google.com/macros/s/AKfycbzsll0hke4Qxr7towXdcz9oaoLPGWzYP79JM2e0PovDkfBc6MFk7jqPJqagEIEXiR1TGw/exec","Registro de sesión diario"],
+g:["https://script.google.com/macros/s/AKfycby6teid9bfij-tehA-JSBWHFMvwpGQJuvIr75G03lt9qtbDS174pQ3dJMDcop_VbJ43/exec","Gimnasio · recepción y entrega"]};
 var app=document.getElementById('app'),fr=document.getElementById('fr');
 document.querySelectorAll('.btn').forEach(function(b){b.onclick=function(){var u=U[b.dataset.n];fr.src=u[0];document.getElementById('tit').textContent=u[1];app.classList.add('on')}});
 document.getElementById('atras').onclick=function(){app.classList.remove('on');fr.src='about:blank'};
