@@ -9,7 +9,47 @@
 <meta name="apple-mobile-web-app-title" content="PF Formativo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#111111">
-<style>html,body{margin:0;height:100%;background:#111}iframe{border:0;width:100%;height:100%;display:block}</style>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#111;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#home{min-height:100%;display:flex;flex-direction:column;padding:max(28px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;gap:16px;margin-bottom:34px}
+header img{width:64px;height:64px;border-radius:14px}
+h1{font-size:26px;line-height:1.1;margin:0;font-weight:800}
+header p{margin:4px 0 0;color:#bdbdbd;font-size:15px}
+.btn{display:block;width:100%;text-align:left;border:0;border-radius:18px;padding:24px 22px;margin-bottom:16px;cursor:pointer;font:inherit;color:#111;background:#f5c518;transition:transform .12s ease,box-shadow .2s ease,filter .2s ease;animation:sube .5s ease both}
+.btn:nth-of-type(2){background:#fff;animation-delay:.1s}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn b{display:block;font-size:23px;font-weight:800}
+.btn span{display:block;margin-top:6px;font-size:15px;color:#333}
+.btn i{font-style:normal;float:right;font-size:28px;line-height:1;margin-top:2px;transition:transform .2s ease}
+.btn:hover i{transform:translateX(5px)}
+footer{margin-top:auto;color:#8c8c8c;font-size:14px;padding-top:20px}
+@keyframes sube{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#app{display:none;position:fixed;inset:0;background:#111;flex-direction:column}
+#app.on{display:flex}
+#bar{display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:#111}
+#bar button{border:0;border-radius:12px;background:#f5c518;color:#111;font:inherit;font-weight:700;font-size:16px;padding:10px 16px;cursor:pointer;transition:transform .12s}
+#bar button:active{transform:scale(.95)}
+#bar span{font-weight:700;font-size:16px}
+iframe{border:0;flex:1;width:100%;background:#fff}
+@media (prefers-reduced-motion:reduce){.btn{animation:none}.btn,.btn i{transition:none}}
+</style>
 </head><body>
-<iframe src="https://script.google.com/macros/s/AKfycbwC2iW734QHc67K7EkJQeVkpjgs-G8R7Dul02tzOWACSMqF6xSUxVJSrtzuF58QFwND/exec?panel=1" title="Panel PF Formativo"></iframe>
+<main id="home">
+  <header><img src="../apple-touch-icon.png" alt="Escudo de Coquimbo Unido"><div><h1>Panel PF Formativo</h1><p>Coquimbo Unido · Área Física</p></div></header>
+  <button class="btn" data-n="w"><i>›</i><b>Wellness</b><span>Panel en vivo, reportes y plantel. Pide tu clave.</span></button>
+  <button class="btn" data-n="d"><i>›</i><b>Registro de sesión diario</b><span>Mi día 2027. Pide tu clave.</span></button>
+  <footer>Cada acceso te pide tu clave personal.</footer>
+</main>
+<section id="app" aria-live="polite"><div id="bar"><button id="atras" type="button">‹ Inicio</button><span id="tit"></span></div><iframe id="fr" title="Aplicación"></iframe></section>
+<script>
+var U={w:["https://script.google.com/macros/s/AKfycbwC2iW734QHc67K7EkJQeVkpjgs-G8R7Dul02tzOWACSMqF6xSUxVJSrtzuF58QFwND/exec?panel=1","Wellness"],
+d:["https://script.google.com/macros/s/AKfycbzsll0hke4Qxr7towXdcz9oaoLPGWzYP79JM2e0PovDkfBc6MFk7jqPJqagEIEXiR1TGw/exec","Registro de sesión diario"]};
+var app=document.getElementById('app'),fr=document.getElementById('fr');
+document.querySelectorAll('.btn').forEach(function(b){b.onclick=function(){var u=U[b.dataset.n];fr.src=u[0];document.getElementById('tit').textContent=u[1];app.classList.add('on')}});
+document.getElementById('atras').onclick=function(){app.classList.remove('on');fr.src='about:blank'};
+</script>
 </body></html>
