@@ -30,6 +30,10 @@ header p{margin:4px 0 0;color:#bdbdbd;font-size:15px}
 .btn span{display:block;margin-top:6px;font-size:15px;color:#333}
 .btn i{font-style:normal;float:right;font-size:28px;line-height:1;margin-top:2px;transition:transform .2s ease}
 .btn:hover i{transform:translateX(5px)}
+#inst{display:none;margin:0 0 16px;border:0;border-radius:18px;padding:18px 22px;width:100%;font:inherit;font-weight:800;font-size:19px;background:#fff;color:#111;cursor:pointer;transition:transform .12s}
+#inst:active{transform:scale(.97)}
+#inst:focus-visible{outline:3px solid #f5c518;outline-offset:3px}
+#ayuda{display:none;margin:0 0 16px;color:#bdbdbd;font-size:14px;line-height:1.4}
 footer{margin-top:auto;color:#8c8c8c;font-size:14px;padding-top:20px}
 @keyframes sube{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 #app{display:none;position:fixed;inset:0;background:#111;flex-direction:column}
@@ -48,6 +52,8 @@ iframe{border:0;flex:1;width:100%;background:#fff}
   <button class="btn" data-n="d"><i>›</i><b>Registro de sesión diario</b><span>Mi día 2027. Pide tu clave.</span></button>
   <button class="btn" data-n="g"><i>›</i><b>Gimnasio</b><span>Recepción y entrega. Abre directo, sin clave.</span></button>
   <button class="btn" data-n="p"><i>›</i><b>Planificación semanal</b><span>Planifica la semana siguiente. Cierra el domingo a las 23:59. Pide tu clave.</span></button>
+  <button id="inst" type="button">⬇ Instalar Mi día en mi PC</button>
+  <p id="ayuda">Para instalarla: en Chrome, menú ⋮ → Transmitir, guardar y compartir → Instalar página como app. En Edge, menú ⋯ → Aplicaciones → Instalar este sitio.</p>
   <footer>Wellness, Registro de sesión y Planificación piden tu clave personal.</footer>
 </main>
 <section id="app" aria-live="polite"><div id="bar"><button id="atras" type="button">‹ Inicio</button><span id="tit"></span></div><iframe id="fr" title="Aplicación"></iframe></section>
@@ -58,6 +64,13 @@ g:["https://script.google.com/macros/s/AKfycby6teid9bfij-tehA-JSBWHFMvwpGQJuvIr7
 p:["https://script.google.com/macros/s/AKfycbwCO0mtorZk9i2EpNru9Blxrz6oLa39Ka_aiNkbCfuvBIIGOGQ7_Zi7-6T7y1KGmX2cKw/exec","Planificación semanal"]};
 var app=document.getElementById('app'),fr=document.getElementById('fr');
 document.querySelectorAll('.btn').forEach(function(b){b.onclick=function(){var u=U[b.dataset.n];fr.src=u[0];document.getElementById('tit').textContent=u[1];app.classList.add('on')}});
+var ev=null,bi=document.getElementById('inst'),ay=document.getElementById('ayuda');
+var esMovil=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+var yaApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;if(!yaApp)bi.style.display='block';ay.style.display='none'});
+window.addEventListener('appinstalled',function(){bi.style.display='none';ay.style.display='none'});
+bi.onclick=function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;bi.style.display='none'})};
+setTimeout(function(){if(!ev&&!yaApp&&!esMovil)ay.style.display='block'},1500);
 document.getElementById('atras').onclick=function(){app.classList.remove('on');fr.src='about:blank'};
 </script>
 </body></html>
